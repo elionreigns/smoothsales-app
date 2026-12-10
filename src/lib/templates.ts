@@ -80,6 +80,10 @@ export type TemplateId =
   | "tourism-hawaii-followup-2"
   | "tourism-hawaii-followup-3"
   | "tourism-hawaii-featured-tour"
+  | "tourism-hawaii-concierge"
+  | "tourism-hawaii-fareharbor-affiliate"
+  | "tourism-hawaii-direct-contract"
+  | "tourism-hawaii-directories"
   | "tourism-usa"
   | "tourism-usa-followup-1"
   | "tourism-usa-followup-2"
@@ -205,6 +209,10 @@ export const TEMPLATE_OPTIONS: { value: TemplateId; label: string }[] = [
   { value: "prayer-church", label: "Prayer Authority – Church (tools & community for your congregation)" },
   { value: "tourism-hawaii", label: "Time for Fun Hawaii – Exclusive tour discounts & webinar (Oahu, Maui, Big Island)" },
   { value: "tourism-hawaii-featured-tour", label: "Time for Fun Hawaii – Featured tour (yacht/sailboat: we feature you, send referrals)" },
+  { value: "tourism-hawaii-concierge", label: "Helicopter Tours Oahu – Hotel concierge desks (private 18/30/60-min flights)" },
+  { value: "tourism-hawaii-fareharbor-affiliate", label: "Time for Fun + Helicopter Tours – FareHarbor affiliate (add us, we add your button)" },
+  { value: "tourism-hawaii-direct-contract", label: "Time for Fun Hawaii – Direct contract (companies already on the site)" },
+  { value: "tourism-hawaii-directories", label: "Helicopter Tours Oahu – Directory listing request" },
   { value: "tourism-usa", label: "Time for Fun USA – 1 of 4 complimentary vacations (H.I.E. Wholesale Travel)" },
   { value: "elion-fans", label: "E Lion Music – Fans & listeners (Holy Hip-Hop, Family Feud, 10M+ views)" },
   { value: "elion-artists", label: "E Lion Music – Peer artists & collaboration" },
@@ -510,7 +518,7 @@ export type ServiceSelection =
   | "head-hunt"
   | "custom";
 export type CustomSub = "" | "business" | "music";
-export type TourismSub = "" | "hawaii" | "usa" | "featured-tour";
+export type TourismSub = "" | "hawaii" | "usa" | "featured-tour" | "concierge" | "fareharbor-affiliate" | "direct-contract" | "directories";
 export type PrayerSub = "" | "individual" | "church";
 export type BotoxSub = "" | "individual" | "corporate";
 export type TechSub = "" | "individual" | "corporate";
@@ -682,6 +690,26 @@ export function getTemplatesForSelection(
     if (tourismSub === "featured-tour") {
       const id = "tourism-hawaii-featured-tour";
       const label = TEMPLATE_OPTIONS.find((o) => o.value === id)?.label ?? "Featured tour (yacht/sailboat)";
+      return [{ value: id as TemplateId, label: "Initial: " + label }];
+    }
+    if (tourismSub === "concierge") {
+      const id = "tourism-hawaii-concierge";
+      const label = TEMPLATE_OPTIONS.find((o) => o.value === id)?.label ?? "Hotel concierge (private helicopter)";
+      return [{ value: id as TemplateId, label: "Initial: " + label }];
+    }
+    if (tourismSub === "fareharbor-affiliate") {
+      const id = "tourism-hawaii-fareharbor-affiliate";
+      const label = TEMPLATE_OPTIONS.find((o) => o.value === id)?.label ?? "FareHarbor affiliate";
+      return [{ value: id as TemplateId, label: "Initial: " + label }];
+    }
+    if (tourismSub === "direct-contract") {
+      const id = "tourism-hawaii-direct-contract";
+      const label = TEMPLATE_OPTIONS.find((o) => o.value === id)?.label ?? "Direct contract";
+      return [{ value: id as TemplateId, label: "Initial: " + label }];
+    }
+    if (tourismSub === "directories") {
+      const id = "tourism-hawaii-directories";
+      const label = TEMPLATE_OPTIONS.find((o) => o.value === id)?.label ?? "Directory listing";
       return [{ value: id as TemplateId, label: "Initial: " + label }];
     }
     return [];
@@ -1061,6 +1089,257 @@ Time for Fun Hawaii · coralcrowntechnologies@gmail.com · (808) 393-0153`,
 <p style="margin:0 0 10px;"><a href="mailto:coralcrowntechnologies@gmail.com?subject=Featured%20Tour%20-%20Private%20Yacht%20%2F%20Sailboat" style="display:inline-block;background:linear-gradient(145deg,#059669 0%,#047857 100%);color:#fff;padding:16px 32px;text-decoration:none;border-radius:999px;font-weight:700;font-size:15px;box-shadow:0 8px 24px -4px rgba(5,150,105,0.4);">Email us your tour info</a></p>
 <p style="margin:10px 0 0;font-size:13px;color:#047857;font-style:italic;">Time for Fun Hawaii · (808) 393-0153</p>
 </div>
+</div>
+</div>`,
+  },
+  "tourism-hawaii-concierge": {
+    subject: "Private Oahu helicopter tours for your guests — 18, 30 & 60 min (live booking)",
+    text: `Hi {{Name}},
+
+I'm Eric with Helicopter Tours on Oahu (helicoptertoursonoahu.com). We book private helicopter flights for Waikiki and Honolulu hotel guests — your guest's party only, no strangers on the aircraft.
+
+Please keep us at the concierge desk as a private-flight option. Guests can book live on FareHarbor, or you can call/email us and we will set it up.
+
+CURRENT PRIVATE-FLIGHT RATES (Honolulu Helicopter Tours, live calendar may vary by date):
+• 18-minute private: $619 for 1–2 guests · $749 for 3 guests
+• 30-minute private: from $999 for 1–2 guests (aircraft seats up to 3)
+• 60-minute private: from about $1,300 per private aircraft (live total on FareHarbor)
+
+What guests get:
+• Their party only, plus an extra vacant seat for room and photos
+• Check-in at Daniel K. Inouye International Airport (HNL) — typically 45 minutes before departure
+• 24-hour cancellation on the operator listing (full refund when they cancel in time)
+• Live dates and the exact total before they pay: https://www.helicoptertoursonoahu.com/
+
+How your desk books it:
+1) Send the guest to https://www.helicoptertoursonoahu.com/  (18 / 30 / 60 min buttons)
+2) Or email coralcrowntechnologies@gmail.com with date, party size, and flight length
+3) Or call (808) 766-5246 and we will confirm the live price and lock the seat
+
+We handle confirmation, guest questions, and FareHarbor checkout. You look like the hero who booked a private flight.
+
+Reply to this email if you want a one-page desk card (rates + booking steps) for your team.
+
+Eric Schaefer
+Helicopter Tours on Oahu · Time for Fun Hawaii
+https://www.helicoptertoursonoahu.com
+coralcrowntechnologies@gmail.com · (808) 766-5246`,
+    html: `<div style="font-family:sans-serif;max-width:600px;margin:0 auto;background:#ecfeff;border:2px solid #0e7490;border-radius:24px;overflow:hidden;box-shadow:0 20px 50px -15px rgba(14,116,144,0.22),0 10px 28px -8px rgba(0,0,0,0.1);">
+<div style="background:linear-gradient(145deg,#0e7490 0%,#155e75 45%,#164e63 100%);color:#fff;padding:32px 28px;border-bottom:4px solid #22d3ee;text-align:center;">
+<p style="margin:0 0 8px;font-size:11px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;opacity:0.95;">Hotel concierge · Private helicopter</p>
+<h1 style="margin:0;font-size:24px;font-weight:800;letter-spacing:-0.03em;line-height:1.2;">Private Oahu helicopter tours for your guests</h1>
+<p style="margin:14px 0 0;font-size:15px;opacity:0.95;">18, 30 &amp; 60 minutes · their party only · live FareHarbor booking</p>
+</div>
+<div style="padding:32px 28px;color:#164e63;">
+<p style="margin:0 0 6px;font-size:11px;font-weight:700;letter-spacing:0.15em;color:#0e7490;text-transform:uppercase;">Hello</p>
+<p style="margin:0 0 20px;font-size:18px;font-weight:600;line-height:1.4;border-bottom:2px solid #a5f3fc;padding-bottom:16px;">Hi {{Name}},</p>
+<p style="margin:0 0 18px;font-size:15px;line-height:1.7;">I'm Eric with <strong>Helicopter Tours on Oahu</strong> (<a href="https://www.helicoptertoursonoahu.com/" style="color:#0e7490;">helicoptertoursonoahu.com</a>). We book <strong>private helicopter flights</strong> for Waikiki and Honolulu hotel guests — your guest's party only, no strangers on the aircraft.</p>
+<p style="margin:0 0 18px;font-size:15px;line-height:1.7;">Please keep us at the concierge desk as a private-flight option. Guests can book live, or you can call/email us and we will set it up.</p>
+<div style="background:#cffafe;border:2px solid #0e7490;border-radius:16px;padding:20px 22px;margin:20px 0;">
+<p style="margin:0 0 10px;font-size:11px;font-weight:700;letter-spacing:0.12em;color:#155e75;text-transform:uppercase;">Current private-flight rates</p>
+<p style="margin:0 0 8px;font-size:14px;line-height:1.65;"><strong>18-minute private:</strong> $619 for 1–2 guests · $749 for 3 guests</p>
+<p style="margin:0 0 8px;font-size:14px;line-height:1.65;"><strong>30-minute private:</strong> from $999 for 1–2 guests (aircraft seats up to 3)</p>
+<p style="margin:0 0 8px;font-size:14px;line-height:1.65;"><strong>60-minute private:</strong> from about $1,300 per private aircraft</p>
+<p style="margin:0;font-size:13px;line-height:1.6;color:#155e75;">Live total, date, and seats update on FareHarbor. Review the exact price before you send a guest to checkout.</p>
+</div>
+<p style="margin:18px 0 8px;font-size:11px;font-weight:700;letter-spacing:0.12em;color:#0e7490;text-transform:uppercase;">What guests get</p>
+<ul style="margin:0 0 18px;padding-left:22px;font-size:14px;line-height:1.75;">
+<li>Their party only, plus an extra vacant seat for room and photos</li>
+<li>Check-in at Daniel K. Inouye International Airport (HNL) — typically 45 minutes before departure</li>
+<li>24-hour cancellation on the operator listing (full refund when they cancel in time)</li>
+</ul>
+<p style="margin:18px 0 8px;font-size:11px;font-weight:700;letter-spacing:0.12em;color:#0e7490;text-transform:uppercase;">How your desk books it</p>
+<ol style="margin:0 0 18px;padding-left:22px;font-size:14px;line-height:1.75;">
+<li>Send the guest to <a href="https://www.helicoptertoursonoahu.com/" style="color:#0e7490;font-weight:700;">helicoptertoursonoahu.com</a> (18 / 30 / 60 min buttons)</li>
+<li>Or email <strong>coralcrowntechnologies@gmail.com</strong> with date, party size, and flight length</li>
+<li>Or call <strong>(808) 766-5246</strong> — we confirm the live price and lock the seat</li>
+</ol>
+<p style="margin:0 0 20px;font-size:14px;line-height:1.7;">We handle confirmation, guest questions, and FareHarbor checkout. You look like the hero who booked a private flight.</p>
+<div style="background:linear-gradient(145deg,#cffafe 0%,#a5f3fc 100%);border:2px solid #0e7490;border-radius:18px;padding:24px 26px;margin:24px 0;text-align:center;">
+<p style="margin:0 0 14px;font-size:15px;line-height:1.55;"><strong>Want a one-page desk card</strong> (rates + booking steps) for your team? Reply to this email.</p>
+<p style="margin:0 0 10px;"><a href="mailto:coralcrowntechnologies@gmail.com?subject=Concierge%20desk%20%E2%80%93%20private%20helicopter%20tours" style="display:inline-block;background:linear-gradient(145deg,#0e7490 0%,#155e75 100%);color:#fff;padding:16px 32px;text-decoration:none;border-radius:999px;font-weight:700;font-size:15px;">Email coralcrowntechnologies@gmail.com</a></p>
+<p style="margin:10px 0 0;font-size:14px;"><a href="tel:+18087665246" style="color:#155e75;font-weight:700;">Call (808) 766-5246</a> · <a href="https://www.helicoptertoursonoahu.com/" style="color:#155e75;font-weight:700;">helicoptertoursonoahu.com</a></p>
+</div>
+</div>
+</div>`,
+  },
+  "tourism-hawaii-fareharbor-affiliate": {
+    subject: "Add us as a FareHarbor affiliate — we'll put your booking button on Time for Fun Hawaii",
+    text: `Hi {{Name}},
+
+I'm Eric with Time for Fun Hawaii (timeforfunhawaii.com) and Helicopter Tours on Oahu (helicoptertoursonoahu.com). We already book through FareHarbor (our affiliate hub is https://fareharbor.com/elion/dashboard/affiliate-hub/) and we want to add {{Name of Organization}} as a live book-now button on our sites.
+
+The ask: add us as a FareHarbor affiliate so we can talk to FareHarbor, get your lightbox/embed, and put your calendar on timeforfunhawaii.com (and helicoptertoursonoahu.com where it fits). Commission is tracked automatically — you never invoice us.
+
+How to add us (~3 minutes in your FareHarbor dashboard):
+1. Sign in to FareHarbor → Help → "Add an affiliate" / "Manage affiliates"
+2. Add affiliate:
+     Name: Time for Fun Hawaii / Helicopter Tours on Oahu (Eric Schaefer)
+     Email: coralcrowntechnologies@gmail.com
+     Type: Individual / Online Affiliate
+     Commission: 10% (your default is fine)
+3. FareHarbor emails us the affiliate code + lightboxes. We drop a Book button on the site and we are live.
+
+What you get:
+• A booking button on timeforfunhawaii.com (Hawaii tours & activities site)
+• Helicopter / aerial partners also considered for helicoptertoursonoahu.com
+• We talk to FareHarbor to get you set up as a button on our site
+• Cost to you if we send zero bookings: zero
+
+Yacht and private-charter companies: we are adding a handful of new charter partners this round. Same affiliate add.
+
+Reply to this email or call (808) 766-5246 and we will walk your team through the affiliate add and the button on our site.
+
+Eric Schaefer
+Time for Fun Hawaii · Helicopter Tours on Oahu
+https://www.timeforfunhawaii.com
+https://www.helicoptertoursonoahu.com
+coralcrowntechnologies@gmail.com · (808) 766-5246`,
+    html: `<div style="font-family:sans-serif;max-width:600px;margin:0 auto;background:#ecfdf5;border:2px solid #047857;border-radius:24px;overflow:hidden;box-shadow:0 20px 50px -15px rgba(4,120,87,0.22);">
+<div style="background:linear-gradient(145deg,#047857 0%,#065f46 50%,#064e3b 100%);color:#fff;padding:32px 28px;border-bottom:4px solid #34d399;text-align:center;">
+<p style="margin:0 0 8px;font-size:11px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;opacity:0.95;">FareHarbor affiliate · Time for Fun Hawaii</p>
+<h1 style="margin:0;font-size:24px;font-weight:800;letter-spacing:-0.03em;line-height:1.2;">Add us as an affiliate — we'll put your button on our site</h1>
+<p style="margin:14px 0 0;font-size:15px;opacity:0.95;">timeforfunhawaii.com · helicoptertoursonoahu.com</p>
+</div>
+<div style="padding:32px 28px;color:#064e3b;">
+<p style="margin:0 0 6px;font-size:11px;font-weight:700;letter-spacing:0.15em;color:#047857;text-transform:uppercase;">Hello</p>
+<p style="margin:0 0 20px;font-size:18px;font-weight:600;line-height:1.4;border-bottom:2px solid #6ee7b7;padding-bottom:16px;">Hi {{Name}},</p>
+<p style="margin:0 0 18px;font-size:15px;line-height:1.7;">I'm Eric with <strong>Time for Fun Hawaii</strong> (<a href="https://www.timeforfunhawaii.com" style="color:#047857;">timeforfunhawaii.com</a>) and <strong>Helicopter Tours on Oahu</strong> (<a href="https://www.helicoptertoursonoahu.com/" style="color:#047857;">helicoptertoursonoahu.com</a>). We already book through FareHarbor and we want to add <strong>{{Name of Organization}}</strong> as a live book-now button on our sites.</p>
+<p style="margin:0 0 18px;font-size:15px;line-height:1.7;">The ask: <strong>add us as a FareHarbor affiliate</strong> so we can talk to FareHarbor, get your lightbox, and put your calendar on the site. Commission is tracked automatically — you never invoice us.</p>
+<div style="background:#d1fae5;border:2px solid #047857;border-radius:16px;padding:20px 22px;margin:20px 0;">
+<p style="margin:0 0 10px;font-size:11px;font-weight:700;letter-spacing:0.12em;color:#065f46;text-transform:uppercase;">3-minute add in your FareHarbor dashboard</p>
+<ol style="margin:0;padding-left:22px;font-size:14px;line-height:1.75;">
+<li>Sign in to FareHarbor → Help → <em>Add an affiliate</em> / <em>Manage affiliates</em></li>
+<li>Add affiliate:<br>
+<span style="font-family:ui-monospace,Consolas,monospace;font-size:13px;background:#ecfdf5;padding:8px 10px;border-radius:8px;display:inline-block;margin-top:6px;">
+Name: Time for Fun Hawaii / Helicopter Tours on Oahu (Eric Schaefer)<br>
+Email: coralcrowntechnologies@gmail.com<br>
+Type: Individual / Online Affiliate<br>
+Commission: 10%
+</span></li>
+<li>FareHarbor emails us the code + lightboxes. We drop a Book button on the site and we are live.</li>
+</ol>
+</div>
+<p style="margin:18px 0 8px;font-size:11px;font-weight:700;letter-spacing:0.12em;color:#047857;text-transform:uppercase;">What you get</p>
+<ul style="margin:0 0 18px;padding-left:22px;font-size:14px;line-height:1.75;">
+<li>A booking button on <strong>timeforfunhawaii.com</strong></li>
+<li>Helicopter / aerial partners also considered for <strong>helicoptertoursonoahu.com</strong></li>
+<li>We talk to FareHarbor to get you set up as a button on our site</li>
+<li>Cost if we send zero bookings: <strong>zero</strong></li>
+</ul>
+<div style="background:linear-gradient(145deg,#d1fae5 0%,#a7f3d0 100%);border:2px solid #047857;border-radius:18px;padding:24px 26px;margin:24px 0;text-align:center;">
+<p style="margin:0 0 14px;font-size:15px;line-height:1.55;">Reply and we'll walk your team through the affiliate add and the button.</p>
+<p style="margin:0 0 10px;"><a href="mailto:coralcrowntechnologies@gmail.com?subject=FareHarbor%20affiliate%20%E2%80%93%20Time%20for%20Fun%20Hawaii" style="display:inline-block;background:linear-gradient(145deg,#047857 0%,#065f46 100%);color:#fff;padding:16px 32px;text-decoration:none;border-radius:999px;font-weight:700;font-size:15px;">Email coralcrowntechnologies@gmail.com</a></p>
+<p style="margin:10px 0 0;font-size:14px;"><a href="tel:+18087665246" style="color:#065f46;font-weight:700;">Call (808) 766-5246</a></p>
+</div>
+</div>
+</div>`,
+  },
+  "tourism-hawaii-direct-contract": {
+    subject: "You're already on Time for Fun Hawaii — let's set up a direct contract",
+    text: `Hi {{Name}},
+
+You're already listed on Time for Fun Hawaii (timeforfunhawaii.com) — guests can see {{Name of Organization}} and open your live calendar from our site.
+
+We want to set up a direct contract with you so we can promote you harder (featured placement, concierge referrals, and paid traffic) and get paid on the bookings we actually send.
+
+Simple terms:
+• Commission: 10% on confirmed AND completed bookings we send you (we eat refunds and no-shows)
+• Tracking: FareHarbor affiliate code if you are on FareHarbor, or a UTM / "Time for Fun Hawaii" note on the reservation if you book direct
+• Settlement: NET-15 after the guest's tour completes (ACH or check)
+• Branding: your name, your photos, your checkout. We never present {{Name of Organization}} as our own product
+• Cost up front: zero
+
+If you already run FareHarbor, the fastest path is still adding us as an affiliate (same 10%). If you prefer a paper contract, reply "send the contract" and we will.
+
+Helicopter partners also sit on helicoptertoursonoahu.com. Same deal.
+
+Reply to coralcrowntechnologies@gmail.com or call (808) 766-5246 and we'll set it up this week.
+
+Eric Schaefer
+Time for Fun Hawaii · Helicopter Tours on Oahu
+https://www.timeforfunhawaii.com
+https://www.helicoptertoursonoahu.com
+coralcrowntechnologies@gmail.com · (808) 766-5246`,
+    html: `<div style="font-family:sans-serif;max-width:600px;margin:0 auto;background:#fff7ed;border:2px solid #c2410c;border-radius:24px;overflow:hidden;box-shadow:0 20px 50px -15px rgba(194,65,12,0.22);">
+<div style="background:linear-gradient(145deg,#c2410c 0%,#9a3412 50%,#7c2d12 100%);color:#fff;padding:32px 28px;border-bottom:4px solid #fb923c;text-align:center;">
+<p style="margin:0 0 8px;font-size:11px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;opacity:0.95;">Already on Time for Fun Hawaii</p>
+<h1 style="margin:0;font-size:24px;font-weight:800;letter-spacing:-0.03em;line-height:1.2;">Let's set up a direct contract</h1>
+<p style="margin:14px 0 0;font-size:15px;opacity:0.95;">You're listed. We want to promote you harder — with a clean 10% on completed bookings.</p>
+</div>
+<div style="padding:32px 28px;color:#7c2d12;">
+<p style="margin:0 0 6px;font-size:11px;font-weight:700;letter-spacing:0.15em;color:#c2410c;text-transform:uppercase;">Hello</p>
+<p style="margin:0 0 20px;font-size:18px;font-weight:600;line-height:1.4;border-bottom:2px solid #fdba74;padding-bottom:16px;">Hi {{Name}},</p>
+<p style="margin:0 0 18px;font-size:15px;line-height:1.7;"><strong>{{Name of Organization}}</strong> is already on <a href="https://www.timeforfunhawaii.com" style="color:#c2410c;">timeforfunhawaii.com</a>. Guests can see you and open your live calendar from our site. We want a <strong>direct contract</strong> so we can feature you, send concierge referrals, and run traffic — and get paid only on bookings we actually send.</p>
+<div style="background:#ffedd5;border:2px solid #c2410c;border-radius:16px;padding:20px 22px;margin:20px 0;">
+<p style="margin:0 0 10px;font-size:11px;font-weight:700;letter-spacing:0.12em;color:#9a3412;text-transform:uppercase;">Simple terms</p>
+<ul style="margin:0;padding-left:20px;font-size:14px;line-height:1.75;">
+<li><strong>Commission:</strong> 10% on confirmed AND completed bookings (we eat refunds and no-shows)</li>
+<li><strong>Tracking:</strong> FareHarbor affiliate code, or a "Time for Fun Hawaii" note on the reservation</li>
+<li><strong>Settlement:</strong> NET-15 after the tour completes · ACH or check</li>
+<li><strong>Branding:</strong> your name, your photos, your checkout</li>
+<li><strong>Up front:</strong> zero</li>
+</ul>
+</div>
+<p style="margin:0 0 18px;font-size:14px;line-height:1.7;">If you already run FareHarbor, the fastest path is adding us as an affiliate (same 10%). If you prefer a paper contract, reply <strong>"send the contract"</strong>.</p>
+<p style="margin:0 0 18px;font-size:14px;line-height:1.7;">Helicopter partners also sit on <a href="https://www.helicoptertoursonoahu.com/" style="color:#c2410c;">helicoptertoursonoahu.com</a>. Same deal.</p>
+<div style="background:linear-gradient(145deg,#ffedd5 0%,#fed7aa 100%);border:2px solid #c2410c;border-radius:18px;padding:24px 26px;margin:24px 0;text-align:center;">
+<p style="margin:0 0 14px;font-size:15px;line-height:1.55;">Reply and we'll set it up this week.</p>
+<p style="margin:0 0 10px;"><a href="mailto:coralcrowntechnologies@gmail.com?subject=Direct%20contract%20%E2%80%93%20Time%20for%20Fun%20Hawaii" style="display:inline-block;background:linear-gradient(145deg,#c2410c 0%,#9a3412 100%);color:#fff;padding:16px 32px;text-decoration:none;border-radius:999px;font-weight:700;font-size:15px;">Email coralcrowntechnologies@gmail.com</a></p>
+<p style="margin:10px 0 0;font-size:14px;"><a href="tel:+18087665246" style="color:#9a3412;font-weight:700;">Call (808) 766-5246</a></p>
+</div>
+</div>
+</div>`,
+  },
+  "tourism-hawaii-directories": {
+    subject: "Please list Helicopter Tours on Oahu — private 18, 30 & 60-min flights",
+    text: `Hi {{Name}},
+
+Please add Helicopter Tours on Oahu to your directory / partner listings.
+
+Site: https://www.helicoptertoursonoahu.com/
+We book private Oahu helicopter flights (guest's party only) in 18, 30, and 60 minutes through live FareHarbor checkout, operated with Honolulu Helicopter Tours.
+
+Published private rates (live calendar may vary):
+• 18 min: $619 (1–2 guests) / $749 (3 guests)
+• 30 min: from $999 (1–2 guests)
+• 60 min: from about $1,300 per private aircraft
+
+Category: Helicopter tours · Oahu · Honolulu · Private charter
+Meeting point: Daniel K. Inouye International Airport (HNL)
+Phone for listings: (808) 766-5246
+Email: coralcrowntechnologies@gmail.com
+Also related: https://www.timeforfunhawaii.com
+
+If you need a logo, photos, or a short blurb, reply to this email and we will send them the same day.
+
+Eric Schaefer
+Helicopter Tours on Oahu · Coral Crown Solutions
+https://www.helicoptertoursonoahu.com
+coralcrowntechnologies@gmail.com · (808) 766-5246`,
+    html: `<div style="font-family:sans-serif;max-width:600px;margin:0 auto;background:#f8fafc;border:2px solid #334155;border-radius:24px;overflow:hidden;">
+<div style="background:linear-gradient(145deg,#0f172a 0%,#1e293b 100%);color:#fff;padding:32px 28px;border-bottom:4px solid #38bdf8;text-align:center;">
+<p style="margin:0 0 8px;font-size:11px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;opacity:0.95;">Directory listing request</p>
+<h1 style="margin:0;font-size:24px;font-weight:800;letter-spacing:-0.03em;line-height:1.2;">Please list Helicopter Tours on Oahu</h1>
+<p style="margin:14px 0 0;font-size:15px;opacity:0.95;">Private 18, 30 &amp; 60-minute Oahu flights · live FareHarbor booking</p>
+</div>
+<div style="padding:32px 28px;color:#0f172a;">
+<p style="margin:0 0 18px;font-size:18px;font-weight:600;">Hi {{Name}},</p>
+<p style="margin:0 0 18px;font-size:15px;line-height:1.7;">Please add <strong>Helicopter Tours on Oahu</strong> to your directory / partner listings.</p>
+<p style="margin:0 0 10px;font-size:15px;line-height:1.7;"><strong>Site:</strong> <a href="https://www.helicoptertoursonoahu.com/" style="color:#0369a1;">https://www.helicoptertoursonoahu.com/</a></p>
+<p style="margin:0 0 18px;font-size:15px;line-height:1.7;">We book <strong>private Oahu helicopter flights</strong> (guest's party only) in 18, 30, and 60 minutes through live FareHarbor checkout, operated with Honolulu Helicopter Tours.</p>
+<ul style="margin:0 0 18px;padding-left:22px;font-size:14px;line-height:1.75;">
+<li>18 min: $619 (1–2 guests) / $749 (3 guests)</li>
+<li>30 min: from $999 (1–2 guests)</li>
+<li>60 min: from about $1,300 per private aircraft</li>
+<li>Category: Helicopter tours · Oahu · Honolulu · Private charter</li>
+<li>Meeting point: Daniel K. Inouye International Airport (HNL)</li>
+<li>Phone: (808) 766-5246</li>
+<li>Email: coralcrowntechnologies@gmail.com</li>
+<li>Related: <a href="https://www.timeforfunhawaii.com" style="color:#0369a1;">timeforfunhawaii.com</a></li>
+</ul>
+<p style="margin:0 0 18px;font-size:14px;line-height:1.7;">If you need a logo, photos, or a short blurb, reply and we will send them the same day.</p>
+<p style="margin:0;"><a href="mailto:coralcrowntechnologies@gmail.com?subject=Directory%20listing%20%E2%80%93%20Helicopter%20Tours%20on%20Oahu" style="display:inline-block;background:#0f172a;color:#fff;padding:14px 28px;text-decoration:none;border-radius:999px;font-weight:700;">coralcrowntechnologies@gmail.com</a></p>
 </div>
 </div>`,
   },

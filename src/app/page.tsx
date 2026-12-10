@@ -107,7 +107,7 @@ function SmoothSalesGate({ children }: { children: React.ReactNode }) {
 }
 
 type Service = "botox" | "tech" | "prayer" | "tourism" | "elion" | "wedding" | "p48x" | "healing-herbals" | "yachts" | "stella" | "apartments" | "corgi-care" | "luxury-resource" | "rap-central" | "auto-body" | "head-hunt" | "custom" | "";
-type TourismSub = "hawaii" | "usa" | "";
+type TourismSub = "hawaii" | "usa" | "featured-tour" | "concierge" | "fareharbor-affiliate" | "direct-contract" | "directories" | "";
 type PrayerSub = "individual" | "church" | "";
 type BotoxSub = "individual" | "corporate" | "";
 type TechSub = "individual" | "corporate" | "";
@@ -407,6 +407,10 @@ export default function SmoothSalesPage() {
                     <option value="hawaii">Hawaii</option>
                     <option value="usa">USA</option>
                     <option value="featured-tour">Featured tour (yacht/sailboat – we feature you)</option>
+                    <option value="concierge">Hotel concierge desks (private helicopter tours)</option>
+                    <option value="fareharbor-affiliate">FareHarbor affiliate (add us, we add your button)</option>
+                    <option value="direct-contract">Direct contract (already on Time for Fun Hawaii)</option>
+                    <option value="directories">Directory listing request (helicoptertoursonoahu.com)</option>
                   </select>
                 </div>
               )}
@@ -895,6 +899,24 @@ function TourismContent({ region }: { region: TourismSub }) {
         <>
           <p><strong className="text-slate-100">Time for Fun USA (H.I.E. Wholesale Travel)</strong> – Attend a 60–75 min webinar and choose 1 of 4 complimentary vacations: Carnival Cruise, 7 Night Condo, 7 Day Caribbean for Two, Mexico Getaway. Requirements: 25+, US/Canadian, $40k+ income.</p>
           <p><a href="https://www.timeforfunusa.com" target="_blank" rel="noreferrer" className="text-amber-400 hover:text-amber-300">TimeForFunUSA.com</a></p>
+        </>
+      ) : region === "concierge" ? (
+        <>
+          <p><strong className="text-slate-100">Hotel concierge desks</strong> – Private Oahu helicopter tours for guests (18 / 30 / 60 min). Book live at helicoptertoursonoahu.com or call <strong>(808) 766-5246</strong>.</p>
+          <p>Rates: 18 min $619 (1–2) / $749 (3) · 30 min from $999 · 60 min from about $1,300 per private aircraft. Reply: coralcrowntechnologies@gmail.com</p>
+        </>
+      ) : region === "fareharbor-affiliate" ? (
+        <>
+          <p><strong className="text-slate-100">FareHarbor affiliate</strong> – Add Time for Fun Hawaii / Helicopter Tours on Oahu as an affiliate. We put a Book button on timeforfunhawaii.com and helicoptertoursonoahu.com. Commission 10%, tracked in FareHarbor.</p>
+          <p>Affiliate email: coralcrowntechnologies@gmail.com · (808) 766-5246</p>
+        </>
+      ) : region === "direct-contract" ? (
+        <>
+          <p><strong className="text-slate-100">Direct contract</strong> – For operators already on timeforfunhawaii.com. 10% on confirmed + completed bookings, NET-15. Same deal for helicopter partners on helicoptertoursonoahu.com.</p>
+        </>
+      ) : region === "directories" ? (
+        <>
+          <p><strong className="text-slate-100">Directory listing</strong> – Ask tourism directories to list helicoptertoursonoahu.com (private 18/30/60-min Oahu flights).</p>
         </>
       ) : (
         <>

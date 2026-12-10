@@ -70,6 +70,14 @@ export function getSmsTeaser(templateId: TemplateId): string {
       return "Want exclusive Hawaii tour deals tied to referrals? Click to view the Oahu/Maui/Big Island pitch and tell me your dates.";
     case "tourism-hawaii-featured-tour":
       return "Have a yacht/sailboat and want referral visibility from a growing audience? Click to view the featured-tour pitch and reply with availability.";
+    case "tourism-hawaii-concierge":
+      return "Concierge desks: want a private 18/30/60-min Oahu helicopter option for guests? Click for rates and (808) 766-5246 booking.";
+    case "tourism-hawaii-fareharbor-affiliate":
+      return "Want a Book button on Time for Fun Hawaii and Helicopter Tours on Oahu? Click to add us as a FareHarbor affiliate (10%).";
+    case "tourism-hawaii-direct-contract":
+      return "You're already on Time for Fun Hawaii — click to set up a direct 10% contract so we can promote you harder.";
+    case "tourism-hawaii-directories":
+      return "Directory / listings team: please add Helicopter Tours on Oahu (private 18/30/60-min flights). Click for the listing details.";
     case "tourism-usa":
       return "Would you like a chance to take one of the complimentary vacations? Click to view the USA pitch and reply if you want details.";
     case "healing-herbals-smoke-shop":
